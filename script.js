@@ -1,4 +1,4 @@
-﻿const form = document.getElementById('tutor-form');
+const form = document.getElementById('tutor-form');
 const questionInput = document.getElementById('question');
 const chatLog = document.getElementById('chat-log');
 const chips = document.querySelectorAll('.chip');
@@ -14,7 +14,14 @@ if (!form || !questionInput || !chatLog) {
   function addMessage(text, type) {
     const message = document.createElement('div');
     message.className = `message ${type}`;
-    message.textContent = text;
+
+    if (type === 'bot' && typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+      const rawHtml = marked.parse(text);
+      message.innerHTML = DOMPurify.sanitize(rawHtml);
+    } else {
+      message.textContent = text;
+    }
+
     chatLog.appendChild(message);
     chatLog.scrollTop = chatLog.scrollHeight;
   }
